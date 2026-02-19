@@ -99,23 +99,3 @@ jobs:
         with:
           name: apklab.vsix
           path: apklab*.vsix
-          
-    steps:
-      - name: Checkout repo
-        uses: actions/checkout@v5
-        with:
-          submodules: recursive
-      - name: Install Node.js
-        uses: actions/setup-node@v6
-        with:
-          node-version: 24
-      - name: Install dependencies
-        run: yarn install --frozen-lockfile
-      - name: Package extension
-        run: yarn package
-      - name: Release [open-vsx]
-        run: |
-          yarn add ovsx
-          yarn ovsx publish apklab*.vsix -p ${{ secrets.OPEN_VSX_TOKEN }}
-      - name: Release [marketplace]
-        run: yarn vsce publish -p ${{ secrets.VS_MARKETPLACE_TOKEN }} --yarn
