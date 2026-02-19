@@ -99,12 +99,7 @@ jobs:
         with:
           name: apklab.vsix
           path: apklab*.vsix
-
-  release:
-    name: release
-    if: github.event_name == 'push' && startsWith(github.event.ref, 'refs/tags')
-    runs-on: ubuntu-latest
-
+          
     steps:
       - name: Checkout repo
         uses: actions/checkout@v5
